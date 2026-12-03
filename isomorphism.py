@@ -7,5 +7,3 @@ def are_isomorphic(g1, g2):
     order = sorted(g1, key=lambda v: len(g1[v]), reverse=True)
     mapping = {}
     used = set()
-
-    def backtrack(i):
