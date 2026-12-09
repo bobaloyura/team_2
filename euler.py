@@ -1,6 +1,9 @@
 """Пошук ейлерового циклу за алгоритмом Флері"""
 
-def is_euler_undirected(graph:dict)->bool:
+from connectivity import is_connected, is_weakly_connected
+
+
+def is_euler_undirected(graph: dict) -> bool:
     """
     Перевіряє неорієнтований граф на виконання умови існування
     ейлерового циклу: степінь кожної вершини має бути парним.
@@ -19,11 +22,12 @@ def is_euler_undirected(graph:dict)->bool:
     True
     """
     for vert in graph:
-        if len(graph[vert])%2!=0:
+        if len(graph[vert]) % 2 != 0:
             return False
     return True
 
-def is_euler_directed(graph:dict)->bool:
+
+def is_euler_directed(graph: dict) -> bool:
     """
     Перевіряє орієнтований граф на виконання умови існування
     ейлерового циклу: вхідний степінь кожної вершини має дорівнювати
@@ -47,15 +51,16 @@ def is_euler_directed(graph:dict)->bool:
         in_vert = 0
         for verts in graph:
             if cur_vert in graph[verts]:
-                in_vert+=1
-        if in_vert!=len(graph[cur_vert]):
+                in_vert += 1
+        if in_vert != len(graph[cur_vert]):
             return False
     return True
 
-def is_euler(graph:dict, directed=False)->bool:
+
+def is_euler(graph: dict, directed=False) -> bool:
     """
     Перевіряє, чи задовольняє граф умови щодо степенів вершин,
-    необхідні для існування ейлерового циклу.
+    необхідні для існування ейлерового циклу, а також зв'язність графа.
 
     Args:
         graph (dict): Граф у вигляді словника суміжності.
@@ -75,11 +80,20 @@ def is_euler(graph:dict, directed=False)->bool:
     False
     """
     if directed:
-        return is_euler_directed(graph)
-    return is_euler_undirected(graph)
+        if not is_euler_directed(graph):
+            return False
+    else:
+        if not is_euler_undirected(graph):
+            return False
+    linkes_graph = {vert: verties for vert, verties in graph.items() if len(graph[vert]) > 0}
+    if not linkes_graph:
+        return False
+    if directed:
+        return is_weakly_connected(linkes_graph)
+    return is_connected(linkes_graph)
 
-def remove_edge(graph: dict, from_vert: int, to_vert: int,
-                directed: bool = False):
+
+def remove_edge(graph: dict, from_vert: int, to_vert: int, directed: bool = False):
     """
     Видаляє ребро з графа.
 
@@ -108,8 +122,8 @@ def remove_edge(graph: dict, from_vert: int, to_vert: int,
     if not directed and from_vert in graph[to_vert]:
         graph[to_vert].remove(from_vert)
 
-def add_edge(graph: dict, from_vert: int, to_vert: int,
-             directed: bool = False):
+
+def add_edge(graph: dict, from_vert: int, to_vert: int, directed: bool = False):
     """
     Додає ребро до графа.
 
@@ -138,7 +152,8 @@ def add_edge(graph: dict, from_vert: int, to_vert: int,
     if not directed and from_vert not in graph[to_vert]:
         graph[to_vert].add(from_vert)
 
-def dfs(graph:dict,from_vert:int, visited:set):
+
+def dfs(graph: dict, from_vert: int, visited: set):
     """
     Виконує рекурсивний обхід графа в глибину.
 
@@ -159,9 +174,10 @@ def dfs(graph:dict,from_vert:int, visited:set):
     visited.add(from_vert)
     for to_vert in graph[from_vert]:
         if to_vert not in visited:
-            dfs(graph,to_vert,visited)
+            dfs(graph, to_vert, visited)
 
-def make_undirected(graph:dict)->dict:
+
+def make_undirected(graph: dict) -> dict:
     """
     Створює неорієнтовану копію орієнтованого графа,
     ігноруючи напрямки його ребер.
@@ -180,14 +196,15 @@ def make_undirected(graph:dict)->dict:
     """
     new_graph = {}
     for vert in graph:
-        new_graph.setdefault(vert,set())
+        new_graph.setdefault(vert, set())
     for from_vert in graph:
         for to_vert in graph[from_vert]:
             new_graph[from_vert].add(to_vert)
             new_graph[to_vert].add(from_vert)
     return new_graph
 
-def is_bridge_undirected(graph:dict, from_vert:int, to_vert:int)->bool:
+
+def is_bridge_undirected(graph: dict, from_vert: int, to_vert: int) -> bool:
     """
     Перевіряє, чи є ребро мостом у неорієнтованому графі.
     Для цього тимчасово видаляє ребро та перевіряє,
@@ -210,14 +227,15 @@ def is_bridge_undirected(graph:dict, from_vert:int, to_vert:int)->bool:
     """
     remove_edge(graph, from_vert, to_vert)
     visited = set()
-    dfs(graph,from_vert,visited)
+    dfs(graph, from_vert, visited)
     add_edge(graph, from_vert, to_vert)
     for vert in graph:
-        if len(graph[vert])>0 and vert not in visited:
+        if len(graph[vert]) > 0 and vert not in visited:
             return True
     return False
 
-def is_bridge(graph:dict, from_vert:int, to_vert:int, directed=False)->bool:
+
+def is_bridge(graph: dict, from_vert: int, to_vert: int, directed=False) -> bool:
     """
     Перевіряє, чи є ребро мостом у графі з урахуванням його типу.
     Для неорієнтованого графу тимчасово видаляє ребро та перевіряє,
@@ -248,19 +266,19 @@ def is_bridge(graph:dict, from_vert:int, to_vert:int, directed=False)->bool:
     False
     """
     if not directed:
-        return is_bridge_undirected(graph,from_vert,to_vert)
-    remove_edge(graph,from_vert,to_vert,True)
+        return is_bridge_undirected(graph, from_vert, to_vert)
+    remove_edge(graph, from_vert, to_vert, True)
     new_graph = make_undirected(graph)
     visited = set()
-    dfs(new_graph,from_vert,visited)
-    add_edge(graph,from_vert,to_vert,True)
-    for vert,verties in new_graph.items():
-        if len(verties)>0 and vert not in visited:
+    dfs(new_graph, from_vert, visited)
+    add_edge(graph, from_vert, to_vert, True)
+    for vert, verties in new_graph.items():
+        if (len(verties) > 0 or vert == to_vert) and vert not in visited:
             return True
     return False
 
 
-def euler_cycle(graph:dict, directed=False)->tuple[bool,list]|bool:
+def euler_cycle(graph: dict, directed=False) -> tuple[bool, list] | bool:
     """
     Знаходить ейлерів цикл у графі за алгоритмом Флері.
 
@@ -292,37 +310,38 @@ def euler_cycle(graph:dict, directed=False)->tuple[bool,list]|bool:
     False
     """
     cur_graph = {vert: set(graph[vert]) for vert in graph}
-    if not is_euler(cur_graph,directed):
+    if not is_euler(cur_graph, directed):
         return False
     cur_vert = None
     for vert in cur_graph:
-        if len(cur_graph[vert])>0:
+        if len(cur_graph[vert]) > 0:
             cur_vert = vert
             break
     if cur_vert is None:
         return False
     cur_path = []
     cur_path.append(cur_vert)
-    while len(cur_graph[cur_vert])>0:
+    while len(cur_graph[cur_vert]) > 0:
         new_vert = None
-        if len(cur_graph[cur_vert])==1:
+        if len(cur_graph[cur_vert]) == 1:
             new_vert = list(cur_graph[cur_vert])[0]
         else:
             for vert in cur_graph[cur_vert]:
-                if not is_bridge(cur_graph,cur_vert,vert,directed):
-                    new_vert=vert
+                if not is_bridge(cur_graph, cur_vert, vert, directed):
+                    new_vert = vert
                     break
         if new_vert is None:
             return False
         cur_path.append(new_vert)
-        remove_edge(cur_graph,cur_vert,new_vert,directed)
+        remove_edge(cur_graph, cur_vert, new_vert, directed)
         cur_vert = new_vert
     for vert in cur_graph:
-        if len(cur_graph[vert])>0:
+        if len(cur_graph[vert]) > 0:
             return False
-    if cur_path[0]!=cur_path[-1]:
+    if cur_path[0] != cur_path[-1]:
         return False
-    return (True,cur_path)
+    return (True, cur_path)
+
 
 if __name__ == "__main__":
     import doctest
