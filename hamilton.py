@@ -1,5 +1,5 @@
 """
-Module for checking and finding Hamiltonian cycle
+Модуль для знаходження Гамільтонового циклу у графі.
 """
 
 
@@ -7,10 +7,10 @@ def hamiltonian_cycle(
     graph: dict[int, set[int]], directed: bool = False
 ) -> list[int] | str:
     """
-    Finds Hamiltonian cycle in a graph using backtracking.
+    Знаходить Гамільтоновий цикл у графі.
 
-    Returns a list of vertices that make Hamiltonian cycle
-    or "Гамільтоновий цикл відсутній" if it doesn't exist.
+    Повертає список вершин, що утворюють Гамільтоновий цикл (дублює початкову вершину в кінці),
+    або "Гамільтоновий цикл відсутній" якщо циклу не існує.
 
     >>> hamiltonian_cycle({})
     'Гамільтоновий цикл відсутній'
