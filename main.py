@@ -6,6 +6,7 @@ from euler import euler_cycle
 from hamilton import hamiltonian_cycle
 from bipartite import is_bipartite
 from isomorphism import are_isomorphic
+from connectivity import is_connected, is_weakly_connected
 
 
 def main():
@@ -17,6 +18,8 @@ def main():
     parser.add_argument("--hamilton", action="store_true")
     parser.add_argument("--bipartite", action="store_true")
     parser.add_argument("--isomorphic")
+    parser.add_argument("--connected", action="store_true")
+    parser.add_argument("--weakly", action="store_true")
     parser.add_argument("-o", "--output")
     args = parser.parse_args()
 
@@ -28,12 +31,16 @@ def main():
     if args.euler:
         print(euler_cycle(graph))
     if args.hamilton:
-        print(hamiltonian_cycle(graph))
+        print(hamiltonian_cycle(graph, args.directed))
     if args.bipartite:
         print(is_bipartite(undirected_graph))
     if args.isomorphic:
         graph2 = read_graph(args.isomorphic, args.directed)
         print(are_isomorphic(graph, graph2))
+    if args.connected:
+        print(is_connected(graph, args.directed))
+    if args.weakly:
+        print(is_weakly_connected(graph))
     if args.output:
         write_graph(graph, args.output, args.directed)
 
