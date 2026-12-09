@@ -21,15 +21,16 @@ def main():
     args = parser.parse_args()
 
     graph = read_graph(args.file, args.directed)
+    undirected_graph = read_graph(args.file)
 
     if args.coloring:
-        print(three_coloring(graph))
+        print(three_coloring(undirected_graph))
     if args.euler:
         print(euler_cycle(graph))
     if args.hamilton:
         print(hamiltonian_cycle(graph))
     if args.bipartite:
-        print(is_bipartite(graph))
+        print(is_bipartite(undirected_graph))
     if args.isomorphic:
         graph2 = read_graph(args.isomorphic, args.directed)
         print(are_isomorphic(graph, graph2))
