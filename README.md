@@ -17,7 +17,7 @@
 - euler_cycle(graph)
 - hamiltonian_cycle(graph, directed=False)
 - is_bipartite(graph)
-- are_isomorphic(graph1, graph2)
+- are_isomorphic(graph1, graph2, directed=False)
 - three_coloring(graph)
 - is_connected(graph, directed=False)
 - is_weakly_connected(graph)
