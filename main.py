@@ -36,7 +36,7 @@ def main():
         print(is_bipartite(undirected_graph))
     if args.isomorphic:
         graph2 = read_graph(args.isomorphic, args.directed)
-        print(are_isomorphic(graph, graph2))
+        print(are_isomorphic(graph, graph2, args.directed))
     if args.connected:
         print(is_connected(graph, args.directed))
     if args.weakly:
