@@ -22,7 +22,8 @@ def is_euler_undirected(graph: dict) -> bool:
     True
     """
     for vert in graph:
-        if len(graph[vert]) % 2 != 0:
+        deg = len(graph[vert]) + (1 if vert in graph[vert] else 0)
+        if deg % 2 != 0:
             return False
     return True
 
@@ -278,7 +279,7 @@ def is_bridge(graph: dict, from_vert: int, to_vert: int, directed=False) -> bool
     return False
 
 
-def euler_cycle(graph: dict, directed=False) -> tuple[bool, list] | bool:
+def euler_cycle(graph: dict, directed=False) -> list | str:
     """
     Знаходить ейлерів цикл у графі за алгоритмом Флері.
 
@@ -289,36 +290,33 @@ def euler_cycle(graph: dict, directed=False) -> tuple[bool, list] | bool:
         вважається неорієнтованим.
 
     Returns:
-        tuple[bool, list] | bool: Кортеж (True, список вершин циклу),
-        якщо цикл знайдено, або False, якщо цикл не знайдено.
+        list | str: Список вершин циклу, або
+            повідомлення про його відсутність.
 
     >>> graph = {0: {1, 2}, 1: {0, 2}, 2: {0, 1}}
     >>> res = euler_cycle(graph)
-    >>> res[0]
+    >>> res[0] == res[-1]
     True
-    >>> res[1][0] == res[1][-1]
-    True
-    >>> len(res[1])
+    >>> len(res)
     4
     >>> graph = {0: {1}, 1: {2}, 2: {0}}
     >>> res = euler_cycle(graph, True)
-    >>> res[0]
+    >>> res[0] == res[-1]
     True
-    >>> res[1][0] == res[1][-1]
-    True
-    >>> euler_cycle({0: {1}, 1: {0, 2}, 2: {1}})
-    False
+    >>> graph = {0: {1}, 1: {0, 2}, 2: {1}}
+    >>> euler_cycle(graph)
+    'Ейлерів цикл відсутній'
     """
     cur_graph = {vert: set(graph[vert]) for vert in graph}
     if not is_euler(cur_graph, directed):
-        return False
+        return "Ейлерів цикл відсутній"
     cur_vert = None
     for vert in cur_graph:
         if len(cur_graph[vert]) > 0:
             cur_vert = vert
             break
     if cur_vert is None:
-        return False
+        return "Ейлерів цикл відсутній"
     cur_path = []
     cur_path.append(cur_vert)
     while len(cur_graph[cur_vert]) > 0:
@@ -326,21 +324,21 @@ def euler_cycle(graph: dict, directed=False) -> tuple[bool, list] | bool:
         if len(cur_graph[cur_vert]) == 1:
             new_vert = list(cur_graph[cur_vert])[0]
         else:
-            for vert in cur_graph[cur_vert]:
+            for vert in list(cur_graph[cur_vert]):
                 if not is_bridge(cur_graph, cur_vert, vert, directed):
                     new_vert = vert
                     break
         if new_vert is None:
-            return False
+            return "Ейлерів цикл відсутній"
         cur_path.append(new_vert)
         remove_edge(cur_graph, cur_vert, new_vert, directed)
         cur_vert = new_vert
     for vert in cur_graph:
         if len(cur_graph[vert]) > 0:
-            return False
+            return "Ейлерів цикл відсутній"
     if cur_path[0] != cur_path[-1]:
-        return False
-    return (True, cur_path)
+        return "Ейлерів цикл відсутній"
+    return cur_path
 
 
 if __name__ == "__main__":
