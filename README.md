@@ -14,7 +14,7 @@
 
 - read_graph(path, directed=False)
 - write_graph(graph, path, directed=False)
-- euler_cycle(graph)
+- euler_cycle(graph, directed=False)
 - hamiltonian_cycle(graph, directed=False)
 - is_bipartite(graph)
 - are_isomorphic(graph1, graph2, directed=False)
@@ -22,10 +22,27 @@
 - is_connected(graph, directed=False)
 - is_weakly_connected(graph)
 
-граф зберігається як словник {вершина: set сусідів}, у csv кожен рядок це ребро `a,b`
+Граф зберігається як словник {вершина: set сусідів}, у csv кожен рядок це ребро `a,b`
+
+## Запуск програми:
+
+# K4: ейлерового циклу немає, гамільтонів є
+- python main.py examples/k4.csv --euler --hamilton
+# Орієнтований трикутник: сильно і слабко зв'язний
+- python main.py examples/triangle.csv --directed --connected --weakly
+# Графи не ізоморфні (False)
+- python main.py examples/triangle_tail.csv --isomorphic examples/triangle.csv
+
+## Алгоритми:
+
+- Ейлерів цикл -
+- Гамільтонів цикл -
+- Дводольність -
+- Ізоморфізм -
+- Розфарбування графа в 3 кольори -
+- Зв'язність графа -
 
 ## TODO
-
 - читання/запис
 - обов'язковий функціонал
 - тести
