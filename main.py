@@ -27,22 +27,23 @@ def main():
     undirected_graph = read_graph(args.file)
 
     if args.coloring:
-        print(three_coloring(undirected_graph))
+        print("Розфарбування графа в 3 кольори:", three_coloring(undirected_graph))
     if args.euler:
-        print(euler_cycle(graph, args.directed))
+        print("Ейлерів цикл:", euler_cycle(graph, args.directed))
     if args.hamilton:
-        print(hamiltonian_cycle(graph, args.directed))
+        print("Гамільтонів цикл:", hamiltonian_cycle(graph, args.directed))
     if args.bipartite:
-        print(is_bipartite(undirected_graph))
+        print("Чи є граф дводольним:", is_bipartite(undirected_graph))
     if args.isomorphic:
         graph2 = read_graph(args.isomorphic, args.directed)
-        print(are_isomorphic(graph, graph2))
+        print("Чи є графи ізоморфними:", are_isomorphic(graph, graph2))
     if args.connected:
-        print(is_connected(graph, args.directed))
+        print("Чи є граф зв'язним:", is_connected(graph, args.directed))
     if args.weakly:
-        print(is_weakly_connected(graph))
+        print("Чи є граф слабко зв'язним:", is_weakly_connected(graph))
     if args.output:
         write_graph(graph, args.output, args.directed)
+        print("Граф записано у файл:", args.output)
 
 
 if __name__ == "__main__":
