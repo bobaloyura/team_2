@@ -29,7 +29,7 @@ def main():
     if args.coloring:
         print(three_coloring(undirected_graph))
     if args.euler:
-        print(euler_cycle(graph))
+        print(euler_cycle(graph, args.directed))
     if args.hamilton:
         print(hamiltonian_cycle(graph, args.directed))
     if args.bipartite:
