@@ -17,7 +17,7 @@
 - `euler_cycle(graph, directed=False)` - шукає ейлерів цикл
 - `hamiltonian_cycle(graph, directed=False)` - шукає гамільтонів цикл
 - `is_bipartite(graph)` - перевіряє дводольність
-- `are_isomorphic(graph1, graph2, directed=False)` - перевіряє ізоморфність
+- `are_isomorphic(graph1, graph2)` - перевіряє ізоморфність
 - `three_coloring(graph)` - розфарбовує граф у 3 кольори
 - `is_connected(graph, directed=False)` - перевіряє зв'язність
 - `is_weakly_connected(graph)` - перевіряє слабку зв'язність
