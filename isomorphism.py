@@ -4,17 +4,15 @@ def are_isomorphic(g1, g2):
     """Перевіряє, чи ізоморфні два графи з допомогою пошуку з поверненням.
 
     Args:
-        g1: перший граф, dict[vertex, Iterable[vertex]].
+        g1: перший граф, dict[int, set[int]].
         g2: другий граф у тому ж форматі.
-        directed: False (за замовчуванням) -- ребра неорієнтовані і
-            автоматично симетризуються, тож кожне ребро достатньо вказати
-            один раз. True -- кожен запис v: {u} означає дугу v -> u.
+    Returns:
+        True, якщо графи ізоморфні, інакше False.
 
     >>> triangle = {1: {2, 3}, 2: {1, 3}, 3: {1, 2}}
     >>> relabeled = {4: {5, 6}, 5: {4, 6}, 6: {4, 5}}
     >>> are_isomorphic(triangle, relabeled)
     True
-
 
     >>> path = {1: {2}, 2: {1, 3}, 3: {2}}
     >>> are_isomorphic(path, triangle)
