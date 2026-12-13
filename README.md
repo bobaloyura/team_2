@@ -1,8 +1,8 @@
-# Бiблiотека для роботи з графами
+# Бібліотека для роботи з графами
 
-Проєкт з дискретної математики команди №2
+Проєкт з дискретної математики команди №2.
 
-## Розподіл
+## Розподіл роботи
 
 - Ігнатович Анастасія - читання графа з файлу, ейлерів цикл
 - Бобало Юрій - дводольність
@@ -12,41 +12,69 @@
 
 ## Функції
 
-- read_graph(path, directed=False)
-- write_graph(graph, path, directed=False)
-- euler_cycle(graph, directed=False)
-- hamiltonian_cycle(graph, directed=False)
-- is_bipartite(graph)
-- are_isomorphic(graph1, graph2, directed=False)
-- three_coloring(graph)
-- is_connected(graph, directed=False)
-- is_weakly_connected(graph)
+- `read_graph(path, directed=False)` - читає граф з csv файлу
+- `write_graph(graph, path, directed=False)` - записує граф у csv файл
+- `euler_cycle(graph, directed=False)` - шукає ейлерів цикл
+- `hamiltonian_cycle(graph, directed=False)` - шукає гамільтонів цикл
+- `is_bipartite(graph)` - перевіряє дводольність
+- `are_isomorphic(graph1, graph2, directed=False)` - перевіряє ізоморфність
+- `three_coloring(graph)` - розфарбовує граф у 3 кольори
+- `is_connected(graph, directed=False)` - перевіряє зв'язність
+- `is_weakly_connected(graph)` - перевіряє слабку зв'язність
 
-Граф зберігається як словник {вершина: set сусідів}, у csv кожен рядок це ребро `a,b`
+Граф зберігається як словник `{вершина: множина сусідів}`. У csv кожен рядок - це ребро `a,b`, вершини - цілі числа.
 
-## Запуск програми:
+## Запуск програми
 
+K4: ейлерового циклу немає, гамільтонів є
+```
 python main.py examples/k4.csv --euler --hamilton
+```
 
-- K4: ейлерового циклу немає, гамільтонів є
+Орієнтований трикутник: сильно і слабко зв'язний
+```
 python main.py examples/triangle.csv --directed --connected --weakly
+```
 
-- Орієнтований трикутник: сильно і слабко зв'язний
+Графи не ізоморфні
+```
 python main.py examples/triangle_tail.csv --isomorphic examples/triangle.csv
+```
 
-- Графи не ізоморфні (False)
+Розфарбування, дводольність і запис графа у файл
+```
+python main.py examples/triangle.csv --coloring --bipartite -o result.csv
+```
 
-## Алгоритми:
+Усі параметри
+```
+python main.py --help
+```
 
-- Ейлерів цикл -
-- Гамільтонів цикл -
-- Дводольність -
-- Ізоморфізм -
-- Розфарбування графа в 3 кольори -
-- Зв'язність графа -
+## Алгоритми
 
-## TODO
-- читання/запис
-- обов'язковий функціонал
-- тести
-- звіт
+### Ейлерів цикл
+
+
+### Гамільтонів цикл
+
+
+### Дводольність
+
+
+### Ізоморфізм
+
+
+### Розфарбування в 3 кольори
+
+
+### Зв'язність
+
+
+## Тестування
+
+```
+python -m doctest euler.py graph_io.py hamilton.py coloring.py bipartite.py connectivity.py isomorphism.py
+```
+
+## Враження та фідбек
