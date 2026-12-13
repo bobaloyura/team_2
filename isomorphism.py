@@ -41,7 +41,7 @@ def are_isomorphic(g1, g2):
     if sorted(sig1.values()) != sorted(sig2.values()):
         return False
 
-    order = sorted(g1, key=sig1.get, reverse=True)
+    order = sorted(g1, key=lambda v: sig1[v], reverse=True)
     mapping, used = {}, set()
 
     def backtrack(i):

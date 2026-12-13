@@ -1,5 +1,7 @@
+'''main.py
+Головний файл програми для роботи з графами.'''
 import argparse
-
+import sys
 from graph_io import read_graph, write_graph
 from coloring import three_coloring
 from euler import euler_cycle
@@ -7,6 +9,7 @@ from hamilton import hamiltonian_cycle
 from bipartite import is_bipartite
 from isomorphism import are_isomorphic
 from connectivity import is_connected, is_weakly_connected
+sys.setrecursionlimit(100000)
 
 
 def main():
