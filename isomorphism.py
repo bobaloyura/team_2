@@ -79,3 +79,9 @@ def are_isomorphic(g1, g2, directed=False):
         return False
 
     return backtrack(0)
+
+
+if __name__ == "__main__":
+    import doctest
+
+    print(doctest.testmod())
