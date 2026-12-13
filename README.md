@@ -26,11 +26,11 @@
 
 ## Запуск програми:
 
-# K4: ейлерового циклу немає, гамільтонів є
+### K4: ейлерового циклу немає, гамільтонів є
 - python main.py examples/k4.csv --euler --hamilton
-# Орієнтований трикутник: сильно і слабко зв'язний
+### Орієнтований трикутник: сильно і слабко зв'язний
 - python main.py examples/triangle.csv --directed --connected --weakly
-# Графи не ізоморфні (False)
+### Графи не ізоморфні (False)
 - python main.py examples/triangle_tail.csv --isomorphic examples/triangle.csv
 
 ## Алгоритми:
