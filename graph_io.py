@@ -22,9 +22,9 @@ def read_graph(path: str, directed=False):
             from_vert, to_vert = line.split(",")
             from_vert, to_vert = int(from_vert), int(to_vert)
             graph.setdefault(from_vert, set())
+            graph.setdefault(to_vert, set())
             graph[from_vert].add(to_vert)
             if not directed:
-                graph.setdefault(to_vert, set())
                 graph[to_vert].add(from_vert)
     return graph
 
